@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:get_base_code_v2/app/config/config.dart';
+import 'package:get_base_code_v2/app/modules/menu/dashboard/views/dashboard_view.dart';
 
 import '../controllers/home_menu_controller.dart';
 import '../components/card_button.dart';
@@ -16,7 +17,7 @@ class HomeMenuView extends GetView<HomeMenuController> {
       return Obx(() {
         switch (controller.page.value) {
           case 0:
-            return const SizedBox();
+            return const DashboardView();
           case 1:
             return const SizedBox();
           case 2:

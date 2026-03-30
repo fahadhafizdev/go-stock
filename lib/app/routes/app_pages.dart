@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../modules/menu/dashboard/bindings/dashboard_binding.dart';
+import '../modules/menu/dashboard/views/dashboard_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/home_menu/bindings/home_menu_binding.dart';
@@ -36,6 +38,11 @@ class AppPages {
       name: _Paths.HOME_MENU,
       page: () => const HomeMenuView(),
       binding: HomeMenuBinding(),
+    ),
+    GetPage(
+      name: _Paths.DASHBOARD,
+      page: () => const DashboardView(),
+      binding: DashboardBinding(),
     ),
   ];
 }

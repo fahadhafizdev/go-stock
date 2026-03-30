@@ -41,7 +41,7 @@ class AppColor {
   static var state = {
     'pending': const Color(0xff767676),
     'in_progress': const Color(0xff2E4EC0),
-    'completed': const Color(0xff43A047),
-    'archived': const Color(0xffF18C2B),
+    'normal': const Color(0xff43A047),
+    'hampir_habis': const Color(0xffEF4F4F),
   };
 }

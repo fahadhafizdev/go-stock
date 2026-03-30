@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:get_base_code_v2/app/config/config.dart';
+import 'package:get_base_code_v2/app/utils/util_currency_format.dart';
+import 'package:get_base_code_v2/app/widgets/custom_status_text.dart';
+
+class CardDashboard extends StatelessWidget {
+  const CardDashboard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        // if (data.status == 'inactive') return;
+        // Get.toNamed('/customer-detail', arguments: {'id': data.id});
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        margin: const EdgeInsets.only(bottom: 15, left: 24, right: 24),
+        decoration: BoxDecoration(
+          color: AppColor.white1,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.1),
+              spreadRadius: 0,
+              blurRadius: 12,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Stack(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 220.w,
+                  child: Text(
+                    'Teh Botol Sosro',
+                    style: AppFont.interBlack1.copyWith(
+                      fontWeight: AppFont.bold,
+                      fontSize: 15.sp,
+                      wordSpacing: 2,
+                    ),
+                  ),
+                ),
+                12.0.height,
+                listTile(title: 'Category', value: 'Minuman'),
+                4.0.height,
+                listTile(title: 'Stok', value: '100'),
+                4.0.height,
+                listTile(
+                  title: 'Price',
+                  value: UtilCurrencyFormat().currency1(10000),
+                ),
+                4.0.height,
+              ],
+            ),
+            Align(
+              alignment: Alignment.topRight,
+              child: CustomStatusText(
+                status: 'normal',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget listTile({required String title, required String value}) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Text(
+            title,
+            style: AppFont.poppinsGrey1,
+          ),
+        ),
+        Expanded(
+          flex: 3,
+          child: Text(
+            value,
+            style: AppFont.poppinsBlack1,
+          ),
+        ),
+      ],
+    );
+  }
+}
