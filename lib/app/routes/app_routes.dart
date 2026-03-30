@@ -8,6 +8,7 @@ abstract class Routes {
   static const LOGIN = _Paths.LOGIN;
   static const HOME_MENU = _Paths.HOME_MENU;
   static const DASHBOARD = _Paths.DASHBOARD;
+  static const DASHBOARD_DETAIL = _Paths.DASHBOARD_DETAIL;
 }
 
 abstract class _Paths {
@@ -17,4 +18,5 @@ abstract class _Paths {
   static const LOGIN = '/login';
   static const HOME_MENU = '/home-menu';
   static const DASHBOARD = '/dashboard';
+  static const DASHBOARD_DETAIL = '/dashboard-detail';
 }

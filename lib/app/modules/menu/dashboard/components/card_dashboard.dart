@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get_base_code_v2/app/config/config.dart';
 import 'package:get_base_code_v2/app/utils/util_currency_format.dart';
 import 'package:get_base_code_v2/app/widgets/custom_status_text.dart';
@@ -11,7 +12,7 @@ class CardDashboard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // if (data.status == 'inactive') return;
-        // Get.toNamed('/customer-detail', arguments: {'id': data.id});
+        Get.toNamed('/dashboard-detail', arguments: {'id': null});
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
