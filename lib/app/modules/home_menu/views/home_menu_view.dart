@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+import 'package:get/get.dart';
+import 'package:get_base_code_v2/app/config/config.dart';
+
+import '../controllers/home_menu_controller.dart';
+import '../components/card_button.dart';
+import '../components/bottom_bar.dart';
+
+class HomeMenuView extends GetView<HomeMenuController> {
+  const HomeMenuView({super.key});
+  @override
+  Widget build(BuildContext context) {
+    HomeMenuController c = Get.put(HomeMenuController());
+    Widget body() {
+      return Obx(() {
+        switch (controller.page.value) {
+          case 0:
+            return const SizedBox();
+          case 1:
+            return const SizedBox();
+          case 2:
+            return const SizedBox();
+          default:
+            return const SizedBox();
+        }
+      });
+    }
+
+    return Scaffold(
+      backgroundColor: AppColor.white6,
+      bottomNavigationBar: const BottomBar(),
+      floatingActionButton: const CardButton(),
+      resizeToAvoidBottomInset: false,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      body: body(),
+    );
+  }
+}
