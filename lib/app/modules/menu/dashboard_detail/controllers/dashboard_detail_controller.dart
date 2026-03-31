@@ -1,9 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class DashboardDetailController extends GetxController {
-  //TODO: Implement DashboardDetailController
-
-  final count = 0.obs;
   @override
   void onInit() {
     super.onInit();
@@ -19,5 +17,5 @@ class DashboardDetailController extends GetxController {
     super.onClose();
   }
 
-  void increment() => count.value++;
+  TextEditingController stockCtx = TextEditingController();
 }

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:get/get.dart';
+import 'package:get_base_code_v2/app/config/config.dart';
 import 'package:get_base_code_v2/app/config/extension/extension.dart';
 import 'package:get_base_code_v2/app/config/theme/app_color.dart';
 import 'package:get_base_code_v2/app/modules/menu/dashboard_detail/components/general_info.dart';
 import 'package:get_base_code_v2/app/widgets/custom_appbar.dart';
+import 'package:get_base_code_v2/app/widgets/custom_text_field.dart';
 
 import '../controllers/dashboard_detail_controller.dart';
 
@@ -22,7 +25,37 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
           children: [
             24.0.height,
             GeneralInfo(),
+            18.0.height,
+            inputQty(),
+            18.0.height,
           ],
         ));
+  }
+
+  Widget inputQty() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Align(
+            alignment: Alignment.topLeft,
+            child: Text(
+              'Stock',
+              style: AppFont.interBlack1,
+            ),
+          ),
+          12.0.height,
+          CustomTextField(
+            controller: controller.stockCtx,
+            hint: 'Input Stock',
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+            ],
+            textInputType: TextInputType.number,
+          ),
+        ],
+      ),
+    );
   }
 }
