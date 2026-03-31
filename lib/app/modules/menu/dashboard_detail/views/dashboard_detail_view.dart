@@ -7,6 +7,7 @@ import 'package:get_base_code_v2/app/config/extension/extension.dart';
 import 'package:get_base_code_v2/app/config/theme/app_color.dart';
 import 'package:get_base_code_v2/app/modules/menu/dashboard_detail/components/general_info.dart';
 import 'package:get_base_code_v2/app/widgets/custom_appbar.dart';
+import 'package:get_base_code_v2/app/widgets/custom_button.dart';
 import 'package:get_base_code_v2/app/widgets/custom_text_field.dart';
 
 import '../controllers/dashboard_detail_controller.dart';
@@ -21,13 +22,21 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
           appBar: AppBar(),
           title: 'Detail Product',
         ),
-        body: Column(
+        body: Stack(
           children: [
-            24.0.height,
-            GeneralInfo(),
-            18.0.height,
-            inputQty(),
-            18.0.height,
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  24.0.height,
+                  GeneralInfo(),
+                  18.0.height,
+                  inputQty(),
+                  18.0.height,
+                  buttonAddQty(),
+                ],
+              ),
+            ),
+            btnUpdateStock(),
           ],
         ));
   }
@@ -55,6 +64,49 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
             textInputType: TextInputType.number,
           ),
         ],
+      ),
+    );
+  }
+
+  Widget buttonAddQty() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        children: [
+          CustomButton(
+            isLoading: false,
+            func: () {},
+            text: '+',
+            fontSize: 30.sp,
+            btnStyle: AppButtonStyle.btnDefault,
+          ),
+          12.0.height,
+          CustomButton(
+            isLoading: false,
+            func: () {},
+            text: '-',
+            fontSize: 30.sp,
+            btnStyle: AppButtonStyle.btnNegative,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget btnUpdateStock() {
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: Container(
+        width: AppDimen.wInfinit,
+        padding: const EdgeInsets.all(24),
+        color: AppColor.white1,
+        child: CustomButton(
+          isLoading: false,
+          func: () {},
+          text: 'Update Stock',
+          fontSize: 18.sp,
+          btnStyle: AppButtonStyle.btnDefault,
+        ),
       ),
     );
   }
