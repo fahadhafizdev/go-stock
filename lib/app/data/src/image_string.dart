@@ -5,6 +5,7 @@ class ImageString {
   static String logoApp = '$icons/logo_app.svg';
   static String logoText = '$icons/logo_text.svg';
   static String iconFilter = '$icons/icon_filter.svg';
+  static String lottieSuccessPayment = '$icons/Animation - 1702156266099.json';
   // static String iconPin = '$icons/icon_pin.svg';
   // static String iconDelete = '$icons/icon_delete.svg';
 

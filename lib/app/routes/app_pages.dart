@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import '../modules/menu/dashboard_detail/bindings/dashboard_detail_binding.dart';
-import '../modules/menu/dashboard_detail/views/dashboard_detail_view.dart';
+import '../modules/menu/add_product/bindings/add_product_binding.dart';
+import '../modules/menu/add_product/views/add_product_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/home_menu/bindings/home_menu_binding.dart';
@@ -10,6 +10,8 @@ import '../modules/login/bindings/login_binding.dart';
 import '../modules/login/views/login_view.dart';
 import '../modules/menu/dashboard/bindings/dashboard_binding.dart';
 import '../modules/menu/dashboard/views/dashboard_view.dart';
+import '../modules/menu/dashboard_detail/bindings/dashboard_detail_binding.dart';
+import '../modules/menu/dashboard_detail/views/dashboard_detail_view.dart';
 import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
 
@@ -50,6 +52,11 @@ class AppPages {
       name: _Paths.DASHBOARD_DETAIL,
       page: () => const DashboardDetailView(),
       binding: DashboardDetailBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PRODUCT,
+      page: () => const AddProductView(),
+      binding: AddProductBinding(),
     ),
   ];
 }

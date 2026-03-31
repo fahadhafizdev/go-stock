@@ -12,7 +12,7 @@ class CardButton extends StatelessWidget {
     return FloatingActionButton(
         shape: const CircleBorder(),
         onPressed: () {
-          // c.scanBarcode2();
+          Get.toNamed('/add-product');
         },
         backgroundColor: AppColor.mainColor,
         child: Icon(

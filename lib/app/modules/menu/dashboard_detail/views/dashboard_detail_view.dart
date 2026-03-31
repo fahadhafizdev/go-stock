@@ -10,6 +10,7 @@ import 'package:get_base_code_v2/app/widgets/custom_appbar.dart';
 import 'package:get_base_code_v2/app/widgets/custom_button.dart';
 import 'package:get_base_code_v2/app/widgets/custom_text_field.dart';
 
+import '../components/success_page.dart';
 import '../controllers/dashboard_detail_controller.dart';
 
 class DashboardDetailView extends GetView<DashboardDetailController> {
@@ -102,7 +103,9 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
         color: AppColor.white1,
         child: CustomButton(
           isLoading: false,
-          func: () {},
+          func: () {
+            Get.to(const SuccessPage());
+          },
           text: 'Update Stock',
           fontSize: 18.sp,
           btnStyle: AppButtonStyle.btnDefault,
