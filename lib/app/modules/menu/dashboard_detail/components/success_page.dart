@@ -10,6 +10,7 @@ class SuccessPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColor.white5,
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(

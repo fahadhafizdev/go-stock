@@ -10,6 +10,7 @@ abstract class Routes {
   static const DASHBOARD = _Paths.DASHBOARD;
   static const DASHBOARD_DETAIL = _Paths.DASHBOARD_DETAIL;
   static const ADD_PRODUCT = _Paths.ADD_PRODUCT;
+  static const HISTORY_ACTIVITY = _Paths.HISTORY_ACTIVITY;
 }
 
 abstract class _Paths {
@@ -21,4 +22,5 @@ abstract class _Paths {
   static const DASHBOARD = '/dashboard';
   static const DASHBOARD_DETAIL = '/dashboard-detail';
   static const ADD_PRODUCT = '/add-product';
+  static const HISTORY_ACTIVITY = '/history-activity';
 }
