@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:get_base_code_v2/app/config/config.dart';
+import 'package:get_base_code_v2/app/modules/menu/history_activity/components/card_activity.dart';
 
 import '../controllers/history_activity_controller.dart';
 
@@ -22,8 +23,16 @@ class HistoryActivityView extends GetView<HistoryActivityController> {
               .copyWith(fontSize: 18.sp, fontWeight: AppFont.semiBold),
         ),
       ),
-      body: Column(
-        children: [],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            24.0.height,
+            CardActivity(),
+            CardActivity(),
+            CardActivity(),
+            CardActivity(),
+          ],
+        ),
       ),
     );
   }
