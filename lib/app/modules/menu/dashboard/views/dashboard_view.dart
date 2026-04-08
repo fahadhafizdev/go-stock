@@ -44,7 +44,7 @@ class DashboardView extends GetView<DashboardController> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            'Hallo,\nDafa',
+            'Hallo,\nDaffa',
             style: AppFont.poppinsWhite1.copyWith(
               fontWeight: AppFont.semiBold,
               fontSize: 20.sp,
@@ -54,7 +54,7 @@ class DashboardView extends GetView<DashboardController> {
             height: 60,
             width: 60,
             child: ProfilePicture(
-              name: 'Dafa',
+              name: 'Daffa',
               radius: 30,
               fontsize: 24.sp,
               random: true,
