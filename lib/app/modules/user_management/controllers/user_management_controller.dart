@@ -10,7 +10,7 @@ import 'package:get_base_code_v2/app/utils/util_snackbar.dart';
 import '../components/user_form_dialog.dart';
 
 class UserManagementController extends GetxController {
-  static const roles = <String>['user', 'admin', 'head_admin'];
+  static const roles = <String>['admin', 'head_admin'];
 
   final users = <UserModel>[].obs;
   final isLoading = false.obs;

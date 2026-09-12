@@ -53,12 +53,6 @@ class CardDashboard extends StatelessWidget {
                 listTile(
                     title: 'Stok',
                     value: '${product.stockCurrent} ${product.unit}'),
-                4.0.height,
-                listTile(
-                  title: 'Dibuat',
-                  value: _formatDate(product.createdAt),
-                ),
-                4.0.height,
                 listTile(
                   title: 'Diubah',
                   value: _formatDate(product.updatedAt),

@@ -30,7 +30,10 @@ class _UserFormDialogState extends State<UserFormDialog> {
     nameCtx = TextEditingController(text: widget.user?.name ?? '');
     emailCtx = TextEditingController(text: widget.user?.email ?? '');
     passwordCtx = TextEditingController();
-    role = widget.user?.role ?? 'user';
+    final existingRole = widget.user?.role;
+    role = UserManagementController.roles.contains(existingRole)
+        ? existingRole!
+        : 'admin';
     isActive = widget.user?.isActive ?? true;
   }
 
@@ -125,6 +128,7 @@ class _UserFormDialogState extends State<UserFormDialog> {
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   value: role,
+                  dropdownColor: AppColor.white1,
                   isExpanded: true,
                   decoration: decoration('Role', Icons.badge_outlined),
                   items: UserManagementController.roles

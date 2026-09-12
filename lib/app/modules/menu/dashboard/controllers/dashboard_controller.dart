@@ -137,6 +137,7 @@ class DashboardController extends GetxController {
             fontSize: 18,
           ),
         ),
+        backgroundColor: AppColor.white1,
         content: StatefulBuilder(
           builder: (context, setDialogState) => _FilterDialogContent(
             category: category,
@@ -231,6 +232,7 @@ class _FilterDialogContent extends StatelessWidget {
         children: [
           DropdownButtonFormField<String>(
             value: category,
+            dropdownColor: AppColor.white1,
             isExpanded: true,
             decoration: decoration('Kategori'),
             hint: const Text('Semua kategori'),
@@ -251,6 +253,7 @@ class _FilterDialogContent extends StatelessWidget {
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(
             value: stockStatus,
+            dropdownColor: AppColor.white1,
             isExpanded: true,
             decoration: decoration('Status stok'),
             hint: const Text('Semua status'),

@@ -129,6 +129,7 @@ class AddProductView extends GetView<AddProductController> {
           Obx(
             () => DropdownButtonFormField<String>(
               value: controller.selectedCategory.value,
+              dropdownColor: AppColor.white1,
               isExpanded: true,
               icon: Icon(
                 Icons.keyboard_arrow_down,

@@ -111,6 +111,7 @@ class UserManagementView extends GetView<UserManagementController> {
             ),
           ),
           PopupMenuButton<String>(
+            color: AppColor.white1,
             onSelected: (value) {
               if (value == 'edit') controller.openUserForm(user);
               if (value == 'delete') controller.deleteUser(user);

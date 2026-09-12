@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:get/get.dart';
 
+import 'app/config/config.dart';
 import 'app/routes/app_pages.dart';
 
 void main() async {
@@ -31,6 +32,18 @@ void main() async {
         return GetMaterialApp(
           title: "Application",
           debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            useMaterial3: true,
+            canvasColor: AppColor.white1,
+            popupMenuTheme: PopupMenuThemeData(
+              color: AppColor.white1,
+            ),
+            dropdownMenuTheme: DropdownMenuThemeData(
+              menuStyle: MenuStyle(
+                backgroundColor: WidgetStatePropertyAll(AppColor.white1),
+              ),
+            ),
+          ),
           initialRoute: AppPages.INITIAL,
           getPages: AppPages.routes,
         );
