@@ -10,7 +10,6 @@ import 'package:get_base_code_v2/app/widgets/custom_appbar.dart';
 import 'package:get_base_code_v2/app/widgets/custom_button.dart';
 import 'package:get_base_code_v2/app/widgets/custom_text_field.dart';
 
-import '../components/success_page.dart';
 import '../controllers/dashboard_detail_controller.dart';
 
 class DashboardDetailView extends GetView<DashboardDetailController> {
@@ -29,7 +28,12 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
               child: Column(
                 children: [
                   24.0.height,
-                  GeneralInfo(),
+                  Obx(() {
+                    final product = controller.product.value;
+                    return product == null
+                        ? const SizedBox.shrink()
+                        : GeneralInfo(product: product);
+                  }),
                   18.0.height,
                   inputQty(),
                   18.0.height,
@@ -51,14 +55,14 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
           Align(
             alignment: Alignment.topLeft,
             child: Text(
-              'Stock',
+              'Stock Target',
               style: AppFont.interBlack1,
             ),
           ),
           12.0.height,
           CustomTextField(
             controller: controller.stockCtx,
-            hint: 'Input Stock',
+            hint: 'Masukkan stok akhir',
             inputFormatters: [
               FilteringTextInputFormatter.digitsOnly,
             ],
@@ -76,7 +80,7 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
         children: [
           CustomButton(
             isLoading: false,
-            func: () {},
+            func: () => controller.adjustStock(1),
             text: '+',
             fontSize: 30.sp,
             btnStyle: AppButtonStyle.btnDefault,
@@ -84,7 +88,7 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
           12.0.height,
           CustomButton(
             isLoading: false,
-            func: () {},
+            func: () => controller.adjustStock(-1),
             text: '-',
             fontSize: 30.sp,
             btnStyle: AppButtonStyle.btnNegative,
@@ -101,15 +105,13 @@ class DashboardDetailView extends GetView<DashboardDetailController> {
         width: AppDimen.wInfinit,
         padding: const EdgeInsets.all(24),
         color: AppColor.white1,
-        child: CustomButton(
-          isLoading: false,
-          func: () {
-            Get.to(const SuccessPage());
-          },
-          text: 'Update Stock',
-          fontSize: 18.sp,
-          btnStyle: AppButtonStyle.btnDefault,
-        ),
+        child: Obx(() => CustomButton(
+              isLoading: controller.isLoading.value,
+              func: controller.updateStock,
+              text: 'Update Stock',
+              fontSize: 18.sp,
+              btnStyle: AppButtonStyle.btnDefault,
+            )),
       ),
     );
   }

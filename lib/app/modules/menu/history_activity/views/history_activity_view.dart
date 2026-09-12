@@ -10,7 +10,7 @@ class HistoryActivityView extends GetView<HistoryActivityController> {
   const HistoryActivityView({super.key});
   @override
   Widget build(BuildContext context) {
-    HistoryActivityController c = Get.put(HistoryActivityController());
+    Get.put(HistoryActivityController());
     return Scaffold(
       backgroundColor: AppColor.white5,
       appBar: AppBar(
@@ -23,15 +23,49 @@ class HistoryActivityView extends GetView<HistoryActivityController> {
               .copyWith(fontSize: 18.sp, fontWeight: AppFont.semiBold),
         ),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            24.0.height,
-            CardActivity(),
-            CardActivity(),
-            CardActivity(),
-            CardActivity(),
-          ],
+      body: Obx(
+        () => RefreshIndicator(
+          onRefresh: () => controller.getActivities(),
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (notification) {
+              if (notification.metrics.pixels >=
+                      notification.metrics.maxScrollExtent - 120 &&
+                  controller.hasMorePages.value) {
+                controller.getActivities(refresh: false);
+              }
+              return false;
+            },
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              child: Column(
+                children: [
+                  24.0.height,
+                  if (controller.isLoading.value)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 48),
+                      child: CircularProgressIndicator(),
+                    )
+                  else if (controller.activities.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 48),
+                      child: Text(
+                        'Belum ada aktivitas.',
+                        style: AppFont.interGrey1,
+                      ),
+                    )
+                  else
+                    ...controller.activities
+                        .map((activity) => CardActivity(activity: activity)),
+                  if (controller.isLoadingMore.value)
+                    const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: CircularProgressIndicator(),
+                    ),
+                  100.0.height,
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );

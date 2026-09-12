@@ -22,7 +22,7 @@ class SharedPrefferenceService {
   Future<void> saveToken(String token) async {
     SharedPreferences pref = await _prefs;
     pref.setString('token', token);
-    log('sharepreference : save token $token');
+    log('sharepreference : save token');
   }
 
   Future<String?> getToken() async {
@@ -30,8 +30,8 @@ class SharedPrefferenceService {
     return pref.getString('token');
   }
 
-  void clear() async {
+  Future<void> clear() async {
     SharedPreferences pref = await _prefs;
-    pref.clear();
+    await pref.clear();
   }
 }

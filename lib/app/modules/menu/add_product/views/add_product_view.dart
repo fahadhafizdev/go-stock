@@ -7,7 +7,6 @@ import 'package:get_base_code_v2/app/widgets/custom_appbar.dart';
 import 'package:get_base_code_v2/app/widgets/custom_button.dart';
 import 'package:get_base_code_v2/app/widgets/custom_text_field.dart';
 
-import '../components/success_page.dart';
 import '../controllers/add_product_controller.dart';
 
 class AddProductView extends GetView<AddProductController> {
@@ -39,17 +38,17 @@ class AddProductView extends GetView<AddProductController> {
   }
 
   Widget btnConfirm() {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: CustomButton(
-        margin: const EdgeInsets.all(24),
-        isLoading: false,
-        func: () {
-          Get.to(() => const SuccessPage());
-        },
-        text: 'Confirm',
-        fontSize: 18.sp,
-        btnStyle: AppButtonStyle.btnDefault,
+    return Obx(
+      () => Align(
+        alignment: Alignment.bottomCenter,
+        child: CustomButton(
+          margin: const EdgeInsets.all(24),
+          isLoading: controller.isLoading.value,
+          func: controller.createProduct,
+          text: 'Confirm',
+          fontSize: 18.sp,
+          btnStyle: AppButtonStyle.btnDefault,
+        ),
       ),
     );
   }
@@ -127,13 +126,44 @@ class AddProductView extends GetView<AddProductController> {
             ),
           ),
           12.0.height,
-          CustomTextField(
-            controller: controller.categoryCtx,
-            hint: 'Choose Category',
-            suffixIcons: Icon(
-              Icons.keyboard_arrow_down,
-              color: AppColor.grey1,
-              size: 30,
+          Obx(
+            () => DropdownButtonFormField<String>(
+              value: controller.selectedCategory.value,
+              isExpanded: true,
+              icon: Icon(
+                Icons.keyboard_arrow_down,
+                color: AppColor.grey1,
+                size: 30,
+              ),
+              hint: Text(
+                'Choose Category',
+                style: AppFont.interGrey3,
+              ),
+              items: AddProductController.categories
+                  .map(
+                    (category) => DropdownMenuItem<String>(
+                      value: category,
+                      child: Text(category),
+                    ),
+                  )
+                  .toList(),
+              onChanged: controller.selectCategory,
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: const BorderRadius.all(Radius.circular(10)),
+                  borderSide: BorderSide(color: AppColor.grey2),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: const BorderRadius.all(Radius.circular(10)),
+                  borderSide: BorderSide(color: AppColor.mainColor),
+                ),
+                fillColor: AppColor.white1,
+                filled: true,
+              ),
             ),
           ),
         ],

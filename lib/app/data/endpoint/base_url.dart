@@ -1,5 +1,6 @@
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'dart:io' show Platform;
 
-String baseUrl = dotenv.env['APP_ENV'] == 'dev'
-    ? dotenv.env['API_BASE_URL_DEV']!
-    : dotenv.env['API_BASE_URL_PROD']!;
+/// Genymotion reaches the host machine through 10.0.3.2.
+final String baseUrl = Platform.isAndroid
+    ? 'http://10.0.3.2:8001/api/v1'
+    : 'http://127.0.0.1:8001/api/v1';

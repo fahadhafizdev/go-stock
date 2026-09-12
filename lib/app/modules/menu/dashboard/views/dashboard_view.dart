@@ -12,21 +12,53 @@ class DashboardView extends GetView<DashboardController> {
   const DashboardView({super.key});
   @override
   Widget build(BuildContext context) {
-    DashboardController c = Get.put(DashboardController());
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      child: Column(
-        children: [
-          profileView(),
-          18.0.height,
-          DashboardSearch(),
-          18.0.height,
-          CardDashboard(),
-          CardDashboard(),
-          CardDashboard(),
-          CardDashboard(),
-          100.0.height,
-        ],
+    Get.put(DashboardController());
+    return Obx(
+      () => RefreshIndicator(
+        onRefresh: () => controller.getProducts(),
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (notification) {
+            if (notification.metrics.pixels >=
+                    notification.metrics.maxScrollExtent - 120 &&
+                controller.hasMorePages.value) {
+              controller.getProducts(refresh: false);
+            }
+            return false;
+          },
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Column(
+              children: [
+                profileView(),
+                18.0.height,
+                const DashboardSearch(),
+                18.0.height,
+                if (controller.isLoading.value)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 48),
+                    child: CircularProgressIndicator(),
+                  )
+                else if (controller.products.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 48),
+                    child: Text(
+                      'Belum ada produk.',
+                      style: AppFont.interGrey1,
+                    ),
+                  )
+                else
+                  ...controller.products
+                      .map((product) => CardDashboard(product: product)),
+                if (controller.isLoadingMore.value)
+                  const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: CircularProgressIndicator(),
+                  ),
+                100.0.height,
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -44,17 +76,18 @@ class DashboardView extends GetView<DashboardController> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            'Hallo,\nDaffa',
+            'Halo,\n${controller.currentUser.value?.name ?? 'Pengguna'}',
             style: AppFont.poppinsWhite1.copyWith(
               fontWeight: AppFont.semiBold,
               fontSize: 20.sp,
             ),
           ),
-          SizedBox(
-            height: 60,
-            width: 60,
-            child: ProfilePicture(
-              name: 'Daffa',
+          IconButton(
+            onPressed: () => Get.toNamed('/profile'),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints.tightFor(width: 60, height: 60),
+            icon: ProfilePicture(
+              name: controller.currentUser.value?.name ?? 'Pengguna',
               radius: 30,
               fontsize: 24.sp,
               random: true,

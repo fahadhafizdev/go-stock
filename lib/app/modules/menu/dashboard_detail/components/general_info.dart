@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get_base_code_v2/app/config/config.dart';
-import 'package:get_base_code_v2/app/utils/util_currency_format.dart';
+import 'package:get_base_code_v2/app/data/models/product_model.dart';
 
 class GeneralInfo extends StatelessWidget {
-  const GeneralInfo({super.key});
+  final ProductModel product;
+
+  const GeneralInfo({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
@@ -37,15 +39,16 @@ class GeneralInfo extends StatelessWidget {
             ),
           ),
           12.0.height,
-          listTile(title: 'Name', value: 'Teh Botol Sosro'),
+          listTile(title: 'Name', value: product.name),
           13.0.height,
-          listTile(title: 'Category', value: 'Minuman'),
-          13.0.height,
-          listTile(title: 'Stok', value: '100'),
+          listTile(title: 'Category', value: product.category),
           13.0.height,
           listTile(
-            title: 'Price',
-            value: UtilCurrencyFormat().currency1(10000),
+              title: 'Stok', value: '${product.stockCurrent} ${product.unit}'),
+          13.0.height,
+          listTile(
+            title: 'SKU',
+            value: product.sku,
           ),
           4.0.height,
         ],

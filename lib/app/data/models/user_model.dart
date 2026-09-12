@@ -1,48 +1,37 @@
 class UserModel {
-  int? id;
-  String? name;
-  String? username;
-  String? phone;
-  String? role;
-  var saldo;
-  String? createdAt;
-  String? updatedAt;
-  var deletedAt;
+  final int? id;
+  final String? name;
+  final String? email;
+  final String? role;
+  final bool? isActive;
+  final bool? mustChangePassword;
 
-  UserModel(
-      {this.id,
-      this.name,
-      this.username,
-      this.phone,
-      this.role,
-      this.saldo,
-      this.createdAt,
-      this.updatedAt,
-      this.deletedAt});
+  const UserModel({
+    this.id,
+    this.name,
+    this.email,
+    this.role,
+    this.isActive,
+    this.mustChangePassword,
+  });
 
-  UserModel.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    name = json['name'];
-    username = json['username'];
-    phone = json['phone'];
-    role = json['role'];
-    saldo = json['saldo'];
-    createdAt = json['createdAt'];
-    updatedAt = json['updatedAt'];
-    deletedAt = json['deletedAt'];
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
+      id: json['id'] as int?,
+      name: json['name'] as String?,
+      email: json['email'] as String?,
+      role: json['role'] as String?,
+      isActive: json['is_active'] as bool?,
+      mustChangePassword: json['must_change_password'] as bool?,
+    );
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['name'] = name;
-    data['username'] = username;
-    data['phone'] = phone;
-    data['role'] = role;
-    data['saldo'] = saldo;
-    data['createdAt'] = createdAt;
-    data['updatedAt'] = updatedAt;
-    data['deletedAt'] = deletedAt;
-    return data;
-  }
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'email': email,
+        'role': role,
+        'is_active': isActive,
+        'must_change_password': mustChangePassword,
+      };
 }

@@ -75,8 +75,7 @@ class LoginView extends GetView<LoginController> {
       () => CustomButton(
         isLoading: c.isLoading.value,
         func: () {
-          // c.sendOtp();
-          Get.offNamed('/home-menu');
+          c.login();
         },
         text: 'Sign In',
         btnStyle: AppButtonStyle.btnDefault,

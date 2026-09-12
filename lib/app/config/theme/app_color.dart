@@ -43,5 +43,8 @@ class AppColor {
     'in_progress': const Color(0xff2E4EC0),
     'normal': const Color(0xff43A047),
     'hampir_habis': const Color(0xffEF4F4F),
+    'available': const Color(0xff43A047),
+    'low_stock': const Color(0xffF57F17),
+    'out_of_stock': const Color(0xffEF4F4F),
   };
 }

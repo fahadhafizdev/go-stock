@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -32,9 +31,7 @@ class DashboardSearch extends StatelessWidget {
                       : GestureDetector(
                           onTap: () {
                             FocusManager.instance.primaryFocus?.unfocus();
-                            c.searchCtx.text = '';
-                            c.setState();
-                            // c.getCustomers();
+                            c.clearSearch();
                           },
                           child: Icon(
                             Icons.close,
@@ -46,7 +43,7 @@ class DashboardSearch extends StatelessWidget {
 
                 if (debounce?.isActive ?? false) debounce!.cancel();
                 debounce = Timer(const Duration(milliseconds: 1000), () {
-                  // c.getCustomers();
+                  c.searchProducts();
                 });
               },
             ),
@@ -54,43 +51,46 @@ class DashboardSearch extends StatelessWidget {
     }
 
     Widget filter() {
-      return GestureDetector(
-        onTap: () {
-          // UtilOther().closeKeyboard();
-
-          // c.kecamatanSelected = c.bkecamatanSelected;
-          // c.desaSelected = c.bdesaSelected;
-          // c.dusunnSelected = c.bdusunnSelected;
-
-          // c.kecamatanCtx.text = c.kecamatanSelected.name ?? '';
-          // c.desaCtx.text = c.desaSelected.name ?? '';
-          // c.dusunCtx.text = c.dusunnSelected.name ?? '';
-
-          // c.checkPayment = c.bcheckPayment;
-          // c.statusCtx.text = c.checkPayment == 'true'
-          //     ? 'Lunas'
-          //     : c.checkPayment == 'false'
-          //         ? 'Belum Lunas'
-          //         : '';
-
-          // log('selected kecamatan : ${c.kecamatanCtx.text}');
-          // // LiniBottomSheet().show(context, const ProductFilter());
-          // UtilShowDialogTools().show(context, DdialogFilter());
-        },
-        child: Container(
-          height: 48,
-          width: 48,
-          decoration: BoxDecoration(
-            color: AppColor.white1,
-            border: Border.all(color: AppColor.grey2),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Center(
-            child: SvgPicture.asset(
-              ImageString.iconFilter,
-              height: 16,
-              width: 16,
-            ),
+      return Obx(
+        () => GestureDetector(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+            c.showFilterDialog();
+          },
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                height: 48,
+                width: 48,
+                decoration: BoxDecoration(
+                  color: AppColor.white1,
+                  border: Border.all(color: AppColor.grey2),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Center(
+                  child: SvgPicture.asset(
+                    ImageString.iconFilter,
+                    height: 16,
+                    width: 16,
+                  ),
+                ),
+              ),
+              if (c.hasActiveFilters)
+                Positioned(
+                  top: -3,
+                  right: -3,
+                  child: Container(
+                    height: 10,
+                    width: 10,
+                    decoration: BoxDecoration(
+                      color: AppColor.red2,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColor.white1, width: 1.5),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       );

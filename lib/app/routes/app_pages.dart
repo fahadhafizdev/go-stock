@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 
 import '../modules/menu/history_activity/bindings/history_activity_binding.dart';
 import '../modules/menu/history_activity/views/history_activity_view.dart';
+import '../modules/profile/bindings/profile_binding.dart';
+import '../modules/profile/views/profile_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/home_menu/bindings/home_menu_binding.dart';
@@ -64,6 +66,11 @@ class AppPages {
       name: _Paths.HISTORY_ACTIVITY,
       page: () => const HistoryActivityView(),
       binding: HistoryActivityBinding(),
+    ),
+    GetPage(
+      name: _Paths.PROFILE,
+      page: () => const ProfileView(),
+      binding: ProfileBinding(),
     ),
   ];
 }

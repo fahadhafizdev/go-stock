@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_base_code_v2/app/config/config.dart';
-import 'package:get_base_code_v2/app/utils/util_currency_format.dart';
+import 'package:get_base_code_v2/app/data/models/product_model.dart';
 import 'package:get_base_code_v2/app/widgets/custom_status_text.dart';
 
 class CardDashboard extends StatelessWidget {
-  const CardDashboard({super.key});
+  final ProductModel product;
+
+  const CardDashboard({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
         // if (data.status == 'inactive') return;
-        Get.toNamed('/dashboard-detail', arguments: {'id': null});
+        Get.toNamed('/dashboard-detail', arguments: product);
       },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
@@ -37,7 +39,7 @@ class CardDashboard extends StatelessWidget {
                 SizedBox(
                   width: 220.w,
                   child: Text(
-                    'Teh Botol Sosro',
+                    product.name,
                     style: AppFont.interBlack1.copyWith(
                       fontWeight: AppFont.bold,
                       fontSize: 15.sp,
@@ -46,13 +48,15 @@ class CardDashboard extends StatelessWidget {
                   ),
                 ),
                 12.0.height,
-                listTile(title: 'Category', value: 'Minuman'),
-                4.0.height,
-                listTile(title: 'Stok', value: '100'),
+                listTile(title: 'Kategori', value: product.category),
                 4.0.height,
                 listTile(
-                  title: 'Price',
-                  value: UtilCurrencyFormat().currency1(10000),
+                    title: 'Stok',
+                    value: '${product.stockCurrent} ${product.unit}'),
+                4.0.height,
+                listTile(
+                  title: 'SKU',
+                  value: product.sku,
                 ),
                 4.0.height,
               ],
@@ -60,7 +64,7 @@ class CardDashboard extends StatelessWidget {
             Align(
               alignment: Alignment.topRight,
               child: CustomStatusText(
-                status: 'normal',
+                status: product.stockStatus,
               ),
             ),
           ],

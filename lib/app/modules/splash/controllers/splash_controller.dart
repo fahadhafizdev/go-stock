@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:get_base_code_v2/app/data/services/share_prefference_service.dart';
 
 class SplashController extends GetxController {
   @override
@@ -16,9 +17,9 @@ class SplashController extends GetxController {
     super.onClose();
   }
 
-  void initSplash() async {
-    await Future.delayed(const Duration(seconds: 3), () {
-      Get.offAllNamed('/login');
-    });
+  Future<void> initSplash() async {
+    await Future<void>.delayed(const Duration(seconds: 2));
+    final token = await SharedPrefferenceService().getToken();
+    Get.offAllNamed(token == null ? '/login' : '/home-menu');
   }
 }
