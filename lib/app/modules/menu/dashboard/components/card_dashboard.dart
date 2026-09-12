@@ -55,10 +55,14 @@ class CardDashboard extends StatelessWidget {
                     value: '${product.stockCurrent} ${product.unit}'),
                 4.0.height,
                 listTile(
-                  title: 'SKU',
-                  value: product.sku,
+                  title: 'Dibuat',
+                  value: _formatDate(product.createdAt),
                 ),
                 4.0.height,
+                listTile(
+                  title: 'Diubah',
+                  value: _formatDate(product.updatedAt),
+                ),
               ],
             ),
             Align(
@@ -92,5 +96,15 @@ class CardDashboard extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _formatDate(DateTime? date) {
+    if (date == null) return '-';
+    final local = date.toLocal();
+    final padMonth = local.month.toString().padLeft(2, '0');
+    final padDay = local.day.toString().padLeft(2, '0');
+    final padHour = local.hour.toString().padLeft(2, '0');
+    final padMinute = local.minute.toString().padLeft(2, '0');
+    return '$padDay/$padMonth/${local.year} $padHour:$padMinute';
   }
 }

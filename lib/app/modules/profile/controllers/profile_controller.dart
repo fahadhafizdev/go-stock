@@ -30,6 +30,8 @@ class ProfileController extends GetxController {
     }
   }
 
+  bool get isHeadAdmin => user.value?.role == 'head_admin';
+
   Future<void> loadProfile() async {
     final storedUser = await SharedPrefferenceService().getUserModel();
     if (storedUser != null) {

@@ -9,4 +9,6 @@ class InventoryEndpoint {
   static String stockMovements(int productId) =>
       '${product(productId)}/stock-movements';
   static String get auditLogs => '$baseUrl/audit-logs';
+  static String get users => '$baseUrl/users';
+  static String user(int userId) => '$users/$userId';
 }

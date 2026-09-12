@@ -4,6 +4,8 @@ import '../modules/menu/history_activity/bindings/history_activity_binding.dart'
 import '../modules/menu/history_activity/views/history_activity_view.dart';
 import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/profile_view.dart';
+import '../modules/user_management/bindings/user_management_binding.dart';
+import '../modules/user_management/views/user_management_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/home_menu/bindings/home_menu_binding.dart';
@@ -71,6 +73,11 @@ class AppPages {
       name: _Paths.PROFILE,
       page: () => const ProfileView(),
       binding: ProfileBinding(),
+    ),
+    GetPage(
+      name: _Paths.USER_MANAGEMENT,
+      page: () => const UserManagementView(),
+      binding: UserManagementBinding(),
     ),
   ];
 }

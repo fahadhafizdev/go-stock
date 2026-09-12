@@ -61,9 +61,62 @@ class ProfileView extends GetView<ProfileController> {
                       ? 'Aktif'
                       : 'Tidak aktif',
                 ),
+                if (controller.isHeadAdmin) ...[
+                  28.0.height,
+                  _managementMenu(),
+                ],
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _managementMenu() {
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () => Get.toNamed('/user-management'),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColor.white1,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColor.grey2),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColor.purpleLight,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(Icons.manage_accounts_outlined,
+                  color: AppColor.mainColor),
+            ),
+            14.0.width,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Management User',
+                    style: AppFont.interBlack1.copyWith(
+                      fontWeight: AppFont.semiBold,
+                      fontSize: 15.sp,
+                    ),
+                  ),
+                  4.0.height,
+                  Text(
+                    'Kelola akun, role, dan status user',
+                    style: AppFont.interGrey1.copyWith(fontSize: 12.sp),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.chevron_right, color: AppColor.grey1),
+          ],
         ),
       ),
     );

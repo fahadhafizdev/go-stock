@@ -11,6 +11,8 @@ class ProductModel {
   final String? description;
   final String status;
   final int version;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
 
   const ProductModel({
     required this.id,
@@ -25,6 +27,8 @@ class ProductModel {
     this.description,
     required this.status,
     required this.version,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -41,7 +45,14 @@ class ProductModel {
       description: json['description'] as String?,
       status: json['status'] as String,
       version: (json['version'] as num).toInt(),
+      createdAt: _parseDate(json['created_at']),
+      updatedAt: _parseDate(json['updated_at']),
     );
+  }
+
+  static DateTime? _parseDate(dynamic value) {
+    if (value is! String || value.isEmpty) return null;
+    return DateTime.tryParse(value);
   }
 }
 

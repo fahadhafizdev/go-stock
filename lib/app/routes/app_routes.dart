@@ -12,6 +12,7 @@ abstract class Routes {
   static const ADD_PRODUCT = _Paths.ADD_PRODUCT;
   static const HISTORY_ACTIVITY = _Paths.HISTORY_ACTIVITY;
   static const PROFILE = _Paths.PROFILE;
+  static const USER_MANAGEMENT = _Paths.USER_MANAGEMENT;
 }
 
 abstract class _Paths {
@@ -25,4 +26,5 @@ abstract class _Paths {
   static const ADD_PRODUCT = '/add-product';
   static const HISTORY_ACTIVITY = '/history-activity';
   static const PROFILE = '/profile';
+  static const USER_MANAGEMENT = '/user-management';
 }
