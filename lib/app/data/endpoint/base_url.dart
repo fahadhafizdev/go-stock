@@ -1,2 +1,2 @@
 const String baseUrl =
-    'https://chassis-handheld-leader-extraordinary.trycloudflare.com/api/v1';
+    'https://instructors-restrictions-partners-observations.trycloudflare.com/api/v1';
