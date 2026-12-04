@@ -1,2 +1,1 @@
-const String baseUrl =
-    'https://enter-refused-says-geek.trycloudflare.com/api/v1';
+const String baseUrl = 'http://3.26.75.193/api/v1';
