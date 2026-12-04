@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_profile_picture/flutter_profile_picture.dart';
 import 'package:get/get.dart';
 import 'package:get_base_code_v2/app/config/config.dart';
+import 'package:get_base_code_v2/app/data/services/share_prefference_service.dart';
 
+import '../../../widgets/custom_button.dart';
 import '../controllers/profile_controller.dart';
 
 class ProfileView extends GetView<ProfileController> {
@@ -65,6 +67,17 @@ class ProfileView extends GetView<ProfileController> {
                   28.0.height,
                   _managementMenu(),
                 ],
+                24.0.height,
+                CustomButton(
+                  text: 'Keluar',
+                  func: () {
+                    SharedPrefferenceService().clear();
+                    Get.offAllNamed('/splash');
+                  },
+                  textColor: AppColor.white1,
+                  btnStyle: AppButtonStyle.btnNegative,
+                  isLoading: false,
+                ),
               ],
             ],
           ),

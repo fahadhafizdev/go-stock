@@ -1,2 +1,2 @@
 const String baseUrl =
-    'https://instructors-restrictions-partners-observations.trycloudflare.com/api/v1';
+    'https://enter-refused-says-geek.trycloudflare.com/api/v1';
